@@ -1,0 +1,8 @@
+75 6  minimum 3985  pairs 44090  triples 0
+76 6  minimum 4170  pairs 34160  triples 0
+77 6  minimum 4215  pairs 32240  triples 0
+78 6  minimum 4370  pairs 32040  triples 0
+79 6  minimum 4370  pairs 32040  triples 0
+78 7  minimum 16485  pairs 746705  triples 3630
+79 7  minimum 17090  pairs 481500  triples 0
+80 7  minimum 17090  pairs 313500  triples 0
