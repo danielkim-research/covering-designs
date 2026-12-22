@@ -1,5 +1,7 @@
 # Nine covering bounds from hyperplane sections in PG(7,4)
 
+> **Historical note.** The [consolidated paper](../paper/Covering-Bounds.pdf) replaces the six-set bound at 80 points with 11,584. All eight lists here are current. The new sum uses our [1,614-block design](../sections/certificates/79,22,5,5=1614.txt).
+
 Research supplement v2, 20 December 2026. The note gives eight direct upper bounds and one derived bound. Two seven-set designs (79 and 80 points) were released earlier. The 78-point seven-set design now uses 33,495 blocks, replacing the 33,514-block draft. Section 5 proves a restricted minimum in eight cases. No global optimality, priority, acceptance or external review is claimed.
 
 ## Check the claims
@@ -41,6 +43,6 @@ Observed on 20 December 2026. Recheck before any priority or publication stateme
 
 Daniel M. Gordon, La Jolla Coverings Repository, version 1.2 (2026), copyright 2026 Daniel Gordon, https://doi.org/10.5281/zenodo.19735294 under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The historical local designs on 28, 29, 30 and 31 points with (k,t) = (23,6) were obtained via Covering Repository entries 186187, 186189, 186192 and 186194, relabelled onto the surviving large sections and combined with the new small-section packings. No endorsement or ownership of those ingredients is claimed.
 
-The ninth bound is a direct sum. For six-sets avoiding point 80, take the 9,970-block file for 79 points. For those containing point 80, adjoin 80 to each block in the listed (79,22,5) design with 1,779 blocks. Its source is https://www.coveringrepository.com/download_system.aspx?id=247903. That ingredient and the combined list are excluded. The reported check of this sum was performed separately. The eight included designs have 9,909,258,785 targets in total.
+In the original v2 PDF, the ninth bound was a direct sum. For six-sets avoiding point 80, take the 9,970-block file for 79 points. For those containing point 80, adjoin 80 to each block in the listed (79,22,5) design with 1,779 blocks. Its source is https://www.coveringrepository.com/download_system.aspx?id=247903. That ingredient and the earlier combined list are excluded. The reported check of this sum was performed separately. The eight included designs have 9,909,258,785 targets in total.
 
 OpenAI Codex assisted with the mathematics, implementation, checks and writing. These programs run offline and make no submissions.

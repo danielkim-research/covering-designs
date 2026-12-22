@@ -1,0 +1,158 @@
+\section{Six- and seven-set coverings on an 80-point geometry}
+\subsection{A trace construction}
+Take $E=\FF_{16}$ with defining polynomial $X^4+X+1$ over $\FF_2$ and
+subfield $F=\FF_4$. Regard $E^4$ as an eight-dimensional $F$-space.
+For each $x\in E$ take the five projective points represented by
+\[
+ s(1,x,x^2,x^4),\qquad s\in E^\times/F^\times,
+\]
+using one representative per coset. The second coordinate divided by
+the first recovers $x$. We call the five points over a given $x$ a
+fibre. This uses field reduction~\cite{lavrauw} and a power map studied
+in the context of scattered subspaces~\cite{csajbok}.
+
+Every seven representatives span at most seven dimensions, so some
+hyperplane contains them. The relative trace $\Tr(z)=z+z^4$ has kernel
+$F$. Its pairing is nondegenerate because multiplication by any nonzero
+scalar permutes $E$. By dimension every hyperplane has an equation
+\[
+ \Tr(sP(x))=0,\qquad P(x)=a+bx+cx^2+dx^4,
+\]
+on the chosen points, for a nonzero coefficient tuple modulo $F^\times$.
+At each root all five points qualify. Elsewhere just one does.
+The nonconstant part of $P$ is binary-linear. Thus a nonempty root
+set is an affine binary space of size at most four. A section with
+$r$ roots has size $16+4r$, where $r\in\{0,1,2,4\}$.
+
+Let $N_r$ count the hyperplanes with $r$ roots. Prescribing any
+$j\le3$ distinct roots gives $j$ independent equations over $E$, by
+the Vandermonde matrix on the first $j$ monomials. Hence
+\[
+ \sum_r {r\choose j}N_r={16\choose j}\frac{16^{4-j}-1}{3}
+ \qquad(0\le j\le3).
+\]
+Translations of $x$ and common scalings by $E^\times$ induce
+$F$-linear maps transitive on the point set and preserving fibres.
+Solving the four equations and counting incidences gives
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$r$ & Size & $N_r$ & Through a given point & Containing a given fibre\\
+\midrule
+0&16&8105&1621&0\\
+1&20&7040&1760&440\\
+2&24&6000&1800&750\\
+4&32&700&280&175\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are $(16+4r)N_r/80$ and $rN_r/16$.
+
+For a nonzero constant $P$, one scalar coset is fixed throughout
+the section. Its representatives are a fixed vector plus the image
+of a four-dimensional binary space under a binary-linear map.
+Their $F$-span has dimension at most five. At least $(4^3-1)/3=21$
+hyperplanes contain the span. Deleting the five constant sections
+therefore preserves a witness for every seven-set.
+
+\subsection{Local coverings and accounting}
+After restricting to the surviving points, group small sections
+(original sizes 16, 20 and 24) when their union fits in one block,
+then fill any spare places. Replace each original size-32 section
+individually by a local covering. A target in an original section still
+lies in a block by one of these rules.
+
+\paragraph{Seven-sets.}
+For 80 and 79 points, 4050 pairs of size-16 sections and all 7040
+and 6000 single sections of the other two sizes cost 17\,090 blocks.
+For 78 points, delete two points in one fibre. The 8100 size-16
+sections form 660 triples and 3060 pairs. Among size-20 sections
+there are 275 pairs, giving $3720+6765+6000=16\,485$ blocks.
+
+On 32 points split the set into halves of 16 and assign each binary
+triple twice in each half. Each affine plane in $\FF_2^3$ selects
+eight positions from a half. Append the opposite half. The 14 planes
+per side give 28 blocks. Every seven-set meets one half in at most
+three points, and their labels lie in an affine plane.
+
+On 31 points split into 15 and 16. Thirteen 8-subsets and eleven
+9-subsets respectively cover triples in the two parts, as checked
+by the explicit local list~\cite{first}. Again append the opposite
+part. On 30 points double each label of an 18-block $(15,12,7)$
+covering. One such list is obtained by taking complements of the
+following triples. On six labels take complements within those six
+of six triples covering all pairs. On nine other labels take the
+twelve affine lines in $\FF_3^2$. Every eight labels contain an
+omitted triple. Indeed four of the first six suffice by pair
+coverage, and any five in the plane contain a line.\footnote{If five
+points contained no line, each of four directions would support at
+most two pairs, short of the ten pairs required.}
+The doubled construction works because a seven-set projects to at
+most seven labels. These small coverings use previously available
+bounds~\cite{ljcr,repo7}.
+
+At 79 points, 280 large sections lose a point. At 78 points, the
+175 sections containing both deleted points contain the fibre. Another
+$2(280-175)=210$ lose one point. The large-section costs at 80, 79
+and 78 points are therefore
+\[
+ 700(28)=19\,600,\quad 280(24)+420(28)=18\,480,\quad
+ 175(18)+210(24)+315(28)=17\,010.
+\]
+
+\paragraph{Six-sets.}
+Fix the first point, retain its sections, and remove it along with up
+to four other points in its fibre. Every surviving six-set extends by
+the fixed point to a seven-set. One removed constant section contained
+the fixed point, leaving $1620+1760+1800=5180$ small sections. Of the
+280 large ones, 105 now have 31 points and 175 have $v-48$ points.
+With $p$ disjoint pairs and local costs $L(n)$, we obtain
+\[
+ C(v,23,6)\le5180-p+105L(31)+175L(v-48).
+\]
+Here $p=1195,1010,965,810,810$ for $v=75,\ldots,79$. The costs for
+$n=27,\ldots,31$ are $8,11,13,17,20$. On 27 points take five disjoint
+four-point omissions and, on six more points partitioned into three
+pairs, omit each union of two pairs. A set meeting every omission
+would need at least seven points. The remaining four designs are
+relabelled La Jolla ingredients~\cite{ljcr,repo6}.
+
+\subsection{An exact minimum for regrouping}
+\begin{prop}
+With the specified deletions and large sections handled separately,
+the minimum number of groups of intact small sections is $g$ in
+the following table. A group is allowed exactly when its union has
+at most $k$ points.
+\end{prop}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$(v,k,t)$ & Weight 0 & Weight 1 & Weight 2 & Feasible pairs & Triples & $g$\\
+\midrule
+$(75,23,6)$&180&2030&2970&44\,090&0&3985\\
+$(76,23,6)$&5&2010&3165&34\,160&0&4170\\
+$(77,23,6)$&155&1620&3405&32\,240&0&4215\\
+$(78,23,6)$&0&1620&3560&32\,040&0&4370\\
+$(79,23,6)$&0&1620&3560&32\,040&0&4370\\
+$(78,24,7)$&935&7440&12\,765&746\,705&3630&16\,485\\
+$(79,24,7)$&0&8100&13\,040&481\,500&0&17\,090\\
+$(80,24,7)$&0&8100&13\,040&313\,500&0&17\,090\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Give each indexed section the integer weight supplied in the witness.
+The checker verifies that every feasible group has weight at most two.
+It tests every pair and extends feasible pairs in decreasing index
+order to triples and then quadruples. It suffices to consider indices
+compatible with the last member since feasibility is inherited by
+subgroups. No quadruple fits, hence no larger group fits. The total
+weight is $2g$, so at least $g$ groups are required. The second column
+of each witness assigns every section to a block containing it. The
+number of distinct block indices equals $g$, proving attainment.
+\end{proof}
+Use binary polynomial order for $x$ and then the least representative
+of each scalar coset. Number points from one. For six-sets delete the
+first $80-v$ points. For seven-sets delete points 1 and 2 at 78 points,
+point 80 at 79 points, and none at 80 points. This minimum does not
+apply when sections can be split or share blocks with large sections.

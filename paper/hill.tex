@@ -1,0 +1,174 @@
+\section{Four- and five-set coverings from a 78-point set}
+\label{sec:seventyeight}
+
+\subsection{The base sections}
+Hill's 78-cap in $\mathrm{PG}(5,4)$ is a classical source of sections of
+sizes 14 and 22 \cite[Example FE3]{calderbank}. The repository entries for
+$(78,22,5)$ and $(77,21,4)$ credit Lina K.\ and Cassian Julian Renaud
+\cite{repo5,repo4}. We use the following explicit coordinates. Our arguments
+require only the properties checked below, independently of equivalence
+with any archived block list.
+
+Work in $E=\mathbb F_2[X]/(X^{12}+X^6+X^4+X+1)$ and put $g=X\bmod
+(X^{12}+X^6+X^4+X+1)$. For a short field check, encode the coefficient
+of $X^i$ by bit $i$. Repeated squaring gives
+\[
+(g^{4095},g^{1365},g^{819},g^{585},g^{315})=(1,70,3214,937,2693)
+\]
+in this encoding. The last four exponents are $4095/p$ for the distinct
+prime divisors $p$ of 4095. Thus $g$ generates 4095 units, so every
+nonzero element is invertible. Write $F=\mathbb F_4$ and
+$T(x)=\sum_{i=0}^5x^{4^i}$ for the trace to $F$. Number our points by the
+increasing exponents in
+\[
+ J=\{0\le j<1365\mid j\bmod 35\in\{0,7\}\},\qquad
+ S_d=\{j\in J\mid T(g^{d+j})=0\},\quad 0\le d<1365.
+\]
+Indeed, $F^\times=\langle g^{1365}\rangle$, and $x\mapsto T(ax)$ gives
+all $F$-linear forms as $a$ varies. The trace is a nonzero polynomial of
+degree $1024<4096$, so the pairing is nondegenerate. Hence the $S_d$ are
+the hyperplane sections of the 78 points $Fg^j$. Any five representatives
+lie in a hyperplane of the six-dimensional vector space.
+
+For $r$ modulo 35 let $u_r$ count the zeros of $T(g^{r+35i})$ for
+$0\le i<39$. The section sizes are $u_r+u_{r+7}$, repeated 39 times
+each. Computing these 35 sums gives eleven 14s and twenty-four 22s.
+Thus there are 429 small and 936 large sections. Each point lies in
+341 hyperplanes and each pair in 85. Consequently the number $b$ of
+large sections through a point satisfies
+$14(341-b)+22b=341+77\cdot85$, giving $b=264$.
+Keeping only sections through point 1 and then deleting it gives a
+covering of four-sets on 77 points by 77 small sections of size 13
+and 264 large sections of size 21. Every four-set extends to a five-set
+by restoring point 1.
+
+\paragraph{Small sections cover every $(t-2)$-set.}
+For a noncollinear triple the 21 hyperplanes through its plane have
+total section size $21p+5(78-p)=390+16p$, where $p$ is the number
+of selected points in that plane. This cannot equal $21\cdot22$.
+For a collinear triple the analogous sum through its line is at most
+$85\cdot5+21\cdot73<85\cdot22$. Thus every triple occurs in a small
+section. Adjoining point 1 gives the assertion for pairs in the
+four-set construction.
+
+\subsection{Splitting one section across several blocks}
+First restrict all sections to the surviving points. A pair whose union
+fits in a block can share that block. Alternatively take $t+2$ small
+sections $A,H_1,\ldots,H_{t+1}$. Choose blocks $B_i\supseteq H_i$ so
+that the sets $A\setminus B_i$ are pairwise disjoint. Every $t$-subset
+of $A$ then lies in some $B_i$, since it cannot meet all $t+1$ omissions.
+Each disjoint group of either kind saves one block. Treat each remaining
+section individually and fill unused places with distinct labels.
+
+The witnesses give the deleted labels, section indices and block masks.
+For $t=4$, $k=21$, in order $v=72,\ldots,77$, the numbers of pairs and
+split groups are respectively
+\[
+ (32,26,19,13,0,0),\qquad (2,4,6,8,12,12).
+\]
+For $t=5$, $k=22$, in order $v=73,\ldots,78$, they are
+\[
+ (186,151,115,77,0,0),\qquad (8,18,28,39,61,61).
+\]
+Subtract the two counts from 341 or 1365, respectively. With no deletions
+the savings of 12 and 61 attain $\lfloor 77/6\rfloor$ and
+$\lfloor429/7\rfloor$, the maxima when only disjoint split groups and
+singletons are allowed. This restriction matters because a host is used
+only once. Adjoining a common new point to all blocks of the two
+undeleted designs yields the same counts for $(78,22,4)$ and
+$(79,23,5)$. Every target using that point has an old part that extends
+to a $t$-set of old points.
+
+\subsection{Replacing selected points}
+Give each of the first one or two base points, called anchors, a distinct
+new partner. Keep all large sections. For each meeting the anchors, add
+one copy replacing all its anchors simultaneously by their partners.
+Enlarge every small section to include all anchors and partners.
+
+Old targets remain covered. A target with at least two anchors or
+partners has at most $t-2$ ordinary points, so a small section suffices.
+For a target containing a single partner and otherwise ordinary points,
+substitute the corresponding anchor and take a section containing the
+result. Its enlarged small block or its replacement copy covers the
+original target.
+
+Exactly 72 large sections of the five-set base contain the first two
+points, by counting the $d$ with $|S_d|=22$ and $0,7\in S_d$.
+Thus the first point of the four-set base lies in 72 large sections.
+The initial counts for $(78,21,4)$, $(79,22,5)$ and $(80,22,5)$ are
+$341+72$, $1365+264$ and $1365+2\cdot264-72$.
+A greedy search used spare positions in small blocks to absorb targets
+of selected copies. The supplied witnesses omit respectively 6, 15 and
+7 copies, giving \textbf{407}, \textbf{1614} and \textbf{1814} blocks.
+These last savings rely on exhaustive verification of the resulting lists.
+Removing the first block leaves respectively 3904, 1452 and 1553 targets
+uncovered in the deletion controls.
+
+\subsection{Assigning new labels by color}
+Increase the block size by one and adjoin $q$ new points. Give each
+large section one new point, its color, and each small section all $q$.
+Only targets with exactly one new point require further attention.
+
+Restore the fixed point for $t=4$. The old part of such a target now
+consists of four original points. Choose a codimension-two subspace
+containing them. The five hyperplanes through it form a line of the
+dual space. If one section is small, the target is covered. Otherwise
+their common intersection with the point set has size $r$ satisfying
+\[
+ 5\cdot22=5r+(78-r),\qquad r=8,
+\]
+because every point outside the subspace lies in just one hyperplane
+of the line. Conversely an intersection of size eight between two large
+sections forces all five hyperplanes through the subspace to be large
+by the same count. Thus one can enumerate the relevant eight-sets by
+pairwise intersections. For $t=4$ use only hyperplanes through the
+fixed point and keep that point during enumeration.
+
+\paragraph{Color rule.}
+For hyperplane index $d$ take the triple of traces $T(g^{d+a})$ at
+offsets $a$ in $(1,2,3)$ for $t=4$ or $(1,2,5)$ for $t=5$.
+The implementation reduces the exponents modulo 1365 first, which
+agrees here since $T(g^i)=0$ for $0\le i\le4$.
+Normalize a nonzero triple by its first nonzero coordinate. Index the
+21 normalized triples from 0 in lexicographic order using
+$0,1,g^{1365},g^{2730}$, and partition their indices into
+\[
+\begin{aligned}
+ P_0&=\{4,7,11,14,17,19,20\},\\
+ P_1&=\{1,2,3,6,12,16,18\},\\
+ P_2&=\{0,5,8,9,10,13,15\}.
+\end{aligned}
+\]
+Every line of $\mathrm{PG}(2,4)$ meets each class, as can be checked
+on its 21 lines. Each line meets the classes in sizes $1,1,3$ in some
+order. These classes form a partition into Baer subplanes, a known
+construction \cite[Table 4]{innamorati}. Hence a dual line whose vector subspace maps with
+rank two sees all three classes. Assign class $P_j$ color $j\bmod q$.
+The zero triple gets color 0 for $t=4$ and 1 for $t=5$.
+
+\paragraph{Repair by matching.}
+For every eight-set missing a color among its five sections, find a
+distinct small section whose union with the eight-set and all new
+points fits the block size, deleting the fixed point for $t=4$.
+This is a bipartite matching problem. An augmenting-path search in
+the supplied code assigns every deficient eight-set to a host.
+Enlarging the host accordingly covers all targets arising from that
+eight-set, including those using a missing color. No blocks are added.
+The finite counts are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$(v,k,t)$ & $q$ & Eight-sets & Matched & Blocks\\
+\midrule
+$(79,22,4)$ & 2 & 1716 & 39 & 341\\
+$(80,22,4)$ & 3 & 1716 & 65 & 341\\
+$(80,23,5)$ & 2 & 16731 & 354 & 1365\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A six-set corollary}
+Keep the 9970 blocks for $(79,23,6)$ and append point 80 to every
+block of the 1614-block $(79,22,5)$ design. The first family handles
+six-sets avoiding point 80 and the second handles those containing it.
+Thus $C(80,23,6)\le 9970+1614=11584$.

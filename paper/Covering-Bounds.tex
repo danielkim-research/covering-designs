@@ -1,0 +1,134 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16344A}
+\definecolor{deep}{HTML}{00635D}
+\usepackage[colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={Daniel Kim Research},pdftitle={Covering designs from two finite geometries}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Covering designs from two finite geometries}}
+\fancyhead[R]{\small\textcolor{deep}{Daniel Kim Research}}
+\fancyfoot[L]{\footnotesize\textcolor{ink}{Research manuscript \quad / \quad 20 December 2026}}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}{Proposition}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{deep} COMPUTATIONAL COMBINATORICS \quad / \quad PREPRINT}\\[14pt]
+{\LARGE\bfseries\color{ink} Covering designs from two finite geometries}\\[7pt]
+{\large Twenty-nine upper bounds for strengths four through seven}\\[14pt]
+Daniel Kim Research\\[3pt]
+\small 20 December 2026 \quad $\cdot$ \quad \href{https://github.com/danielkim-research/covering-designs}{Data, code and verification results}
+\end{center}
+\begin{abstract}
+We give explicit coverings on 72 to 80 points. In one construction, we group
+hyperplane sections of an 80-point set in $\PG(7,4)$ and certify eight exact
+minima for a restricted grouping problem. In the other, we split or extend
+sections of Hill's 78-cap in $\PG(5,4)$. For example, a coloring and matching
+construction gives $C(80,22,4)\le341$, and grouping gives
+$C(80,24,7)\le36\,690$. All 29 sizes improve on the corresponding
+Covering Repository entries observed on 20 December 2026. Exhaustive
+incidence counts verify that each block of each supplied list has at
+least 91 targets covered by no other block in that list.
+\end{abstract}
+
+\section{Problem and contribution}
+A $(v,k,t)$ covering is a family of $k$-subsets, called blocks, of a set
+of $v$ points such that each $t$-subset (a target) is contained in a block.
+Write $C(v,k,t)$ for the minimum number of blocks. The key resource in
+these constructions is the unused space in a block after it has been
+assigned a small hyperplane section. We use it to hold another section,
+part of one, or a set of points that would otherwise lack a witness.
+
+\begin{theorem}\label{thm:main}
+For each row of Table~\ref{tab:bounds}, the stated number of blocks suffices.
+Every supplied list is inclusion-minimal.
+\end{theorem}
+Inclusion-minimality means that deleting even one block leaves a gap.
+Changing blocks can still produce a smaller covering. Section~\ref{sec:checks}
+gives the computational proof and reproduction procedure. The margins
+in the table are comparisons against a dated database, independent of
+the proof of coverage.
+
+We build on the induced-covering framework of Gordon, Kuperberg and
+Patashnik~\cite{gkp}. The base geometries, point deletion, adding a
+common label and the one-point sum have precedents. The results here are
+explicit finite constructions and checkable grouping certificates.
+Several rows share ingredients. Two seven-set designs were released
+earlier by this project~\cite{first}. No claim of priority for all
+methods or of global optimality is intended.
+\newpage
+
+\begin{table}[!ht]
+\centering
+\caption{Upper bounds and minimum private-target counts.}\label{tab:bounds}
+\smallskip
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrlr@{}}
+\toprule
+$(v,k,t)$ & Listed & Bound & Saved & Reduction & Method & Min.\ private\\
+\midrule
+$(72,21,4)$ & 309 & \textbf{307} & 2 & 0.65\% & Split & 304 \\
+$(73,21,4)$ & 315 & \textbf{311} & 4 & 1.27\% & Split & 258 \\
+$(74,21,4)$ & 322 & \textbf{316} & 6 & 1.86\% & Split & 314 \\
+$(75,21,4)$ & 328 & \textbf{320} & 8 & 2.44\% & Split & 332 \\
+$(76,21,4)$ & 341 & \textbf{329} & 12 & 3.52\% & Split & 320 \\
+$(77,21,4)$ & 341 & \textbf{329} & 12 & 3.52\% & Split & 471 \\
+$(78,21,4)$ & 414 & \textbf{407} & 7 & 1.69\% & Replace & 275 \\
+\addlinespace[3pt]\midrule\addlinespace[2pt]
+$(78,22,4)$ & 341 & \textbf{329} & 12 & 3.52\% & Lift & 471 \\
+$(79,22,4)$ & 359 & \textbf{341} & 18 & 5.01\% & Color & 422 \\
+$(80,22,4)$ & 392 & \textbf{341} & 51 & 13.01\% & Color & 475 \\
+\addlinespace[3pt]\midrule\addlinespace[2pt]
+$(73,22,5)$ & 1\,180 & \textbf{1\,171} & 9 & 0.76\% & Split & 466 \\
+$(74,22,5)$ & 1\,213 & \textbf{1\,196} & 17 & 1.40\% & Split & 475 \\
+$(75,22,5)$ & 1\,250 & \textbf{1\,222} & 28 & 2.24\% & Split & 558 \\
+$(76,22,5)$ & 1\,288 & \textbf{1\,249} & 39 & 3.03\% & Split & 640 \\
+$(77,22,5)$ & 1\,365 & \textbf{1\,304} & 61 & 4.47\% & Split & 639 \\
+$(78,22,5)$ & 1\,365 & \textbf{1\,304} & 61 & 4.47\% & Split & 1\,093 \\
+$(79,22,5)$ & 1\,779 & \textbf{1\,614} & 165 & 9.27\% & Replace & 789 \\
+$(80,22,5)$ & 1\,864 & \textbf{1\,814} & 50 & 2.68\% & Replace & 1\,190 \\
+\addlinespace[3pt]\midrule\addlinespace[2pt]
+$(79,23,5)$ & 1\,365 & \textbf{1\,304} & 61 & 4.47\% & Lift & 1\,093 \\
+$(80,23,5)$ & 1\,464 & \textbf{1\,365} & 99 & 6.76\% & Color & 857 \\
+\addlinespace[3pt]\midrule\addlinespace[2pt]
+$(75,23,6)$ & 7\,633 & \textbf{7\,485} & 148 & 1.94\% & Group & 91 \\
+$(76,23,6)$ & 8\,267 & \textbf{8\,195} & 72 & 0.87\% & Group & 193 \\
+$(77,23,6)$ & 8\,957 & \textbf{8\,590} & 367 & 4.10\% & Group & 472 \\
+$(78,23,6)$ & 10\,210 & \textbf{9\,445} & 765 & 7.49\% & Group & 211 \\
+$(79,23,6)$ & 11\,366 & \textbf{9\,970} & 1\,396 & 12.28\% & Group & 453 \\
+$(80,23,6)$ & 12\,378 & \textbf{11\,584} & 794 & 6.41\% & Sum & 284 \\
+\addlinespace[3pt]\midrule\addlinespace[2pt]
+$(78,24,7)$ & 33\,862 & \textbf{33\,495} & 367 & 1.08\% & Group & 202 \\
+$(79,24,7)$ & 37\,577 & \textbf{35\,570} & 2\,007 & 5.34\% & Group & 493 \\
+$(80,24,7)$ & 41\,691 & \textbf{36\,690} & 5\,001 & 12.00\% & Group & 3\,011 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Reading the table.}
+Listed counts are the plain $m=t$ entries on 20 December
+2026~\cite{repo4,repo5,repo6,repo7}. The reduction is the number saved
+divided by the listed count. The last column is the smallest number of
+targets unique to an individual block in the supplied covering.
+\emph{Group} refers to intact small sections. \emph{Split}, \emph{replace}
+and \emph{color} refer to the three operations on Hill's cap.
+\emph{Lift} appends a common label to every block. \emph{Sum} uses the
+two lists on 79 points with strengths five and six. Table updates can
+change the comparisons without changing the validity of the certificates.
+
+\newpage
+\input{eighty}
+\input{hill}
+\input{checks}
+\input{references}
+\end{document}

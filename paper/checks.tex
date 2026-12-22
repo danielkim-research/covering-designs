@@ -1,0 +1,63 @@
+\section{Exhaustive verification}\label{sec:checks}
+\begin{proof}[Computational proof of Theorem~\ref{thm:main}]
+The machine-readable index \texttt{bounds.csv} identifies one
+block list for each row of Table~\ref{tab:bounds}. The 29 lists contain
+177\,897 blocks in total, with labels starting at one. The programs
+check block sizes, distinct labels, label ranges and distinct blocks.
+Two enumeration schemes give the coverage and minimality checks below.
+
+\paragraph{Rank enumeration.}
+In each block enumerate all $t$-subsets. A subset with sorted zero-based
+labels $x_1,\ldots,x_t$ has colexicographic rank
+$\sum_{i=1}^t\binom{x_i}{i}$. This follows recursively by counting
+subsets with a smaller largest element. Mark the corresponding bit.
+All $\binom vt$ bits are set for every row.
+
+\paragraph{Multiplicities.}
+For each possible count of odd labels in a target, use a matrix
+whose two axes are subsets of the odd and even label sets of the
+required respective sizes. A block contributes one to the rectangle
+of subsets contained in it. Every target appears in exactly one cell
+across the matrices. Process one row at a time, recording both the
+number of contributing blocks and the sum of their indices modulo
+$2^{16}$. No list has $2^{16}$ blocks, so a 16-bit count is exact.
+For a cell of count one, the index sum identifies the unique block.
+
+For each list of $b$ blocks, the sum of the cell counts equals
+$b\binom kt$. The checker visited 10\,423\,702\,757 cells in total.
+No count was zero. Counting the singleton cells belonging to each
+block yields the last column of Table~\ref{tab:bounds}. The smallest
+value, 91, occurs for $(75,23,6)$. A singleton cell becomes uncovered
+on removing its unique block. Every proper subfamily therefore fails
+to cover all targets.
+\end{proof}
+
+\paragraph{Reproduction.}
+In a clean copy of the \href{https://github.com/danielkim-research/covering-designs}{supplement},
+run \texttt{python3 verify\_all.py} with Python 3.10 or newer and
+a C++17 compiler supporting 128-bit integers. The driver verifies
+file digests, the grouping witnesses, reconstructed sections and
+multiplicity counts. A further prefix-and-pair check on the follow-up
+lists groups targets by the first $t-2$ entries and marks admissible
+final pairs. First-block deletion controls agree with the corresponding
+singleton counts. The programs require no network access.
+
+\paragraph{Interpretation.}
+The strongest percentage reduction is from 392 to 341 for $(80,22,4)$.
+In this example the matching accommodates 65 deficient intersections
+without increasing the starting block count. The largest absolute
+reduction is 5001 blocks for $(80,24,7)$. The two examples illustrate
+different roles for unused space. The first uses it to support new
+labels, while the second uses it to combine sections.
+The numerical comparisons do not by themselves imply originality of
+the operations, external acceptance or optimality of the bounds.
+
+\newpage
+\paragraph{Contributions and data.}
+Daniel Kim initiated and directed the research. OpenAI Codex agents
+developed and tested the constructions, wrote the software, performed
+the internal audits and drafted this manuscript. The computational
+cross-checks are internal. The work has not undergone external peer
+review. Historical La Jolla data~\cite{ljcr} were relabelled and combined
+with other sections. The supplement records the component identifiers
+and attribution.
